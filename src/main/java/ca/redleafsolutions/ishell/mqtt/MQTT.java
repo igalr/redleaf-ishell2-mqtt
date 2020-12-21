@@ -97,6 +97,12 @@ public class MQTT extends EventDispatcher<QEvent> implements JSONWritable, MqttC
 		return name;
 	}
 
+	public boolean isConnected () {
+		if (client == null)
+			return false;
+		return client.isConnected ();
+	}
+	
 	public void connect () throws MqttSecurityException, MqttException {
 		if (this.client == null) {
 			client = new MqttClient (endpoint, UUID.randomUUID ().toString (), new MemoryPersistence ());
@@ -119,12 +125,6 @@ public class MQTT extends EventDispatcher<QEvent> implements JSONWritable, MqttC
 	public void disconnect () throws MqttException {
 		client.disconnect ();
 		client.close ();
-	}
-
-	private Object isConnected () {
-		if (client == null)
-			return false;
-		return client.isConnected ();
 	}
 
 	@MethodDescription ("Subscribe to a topic")
